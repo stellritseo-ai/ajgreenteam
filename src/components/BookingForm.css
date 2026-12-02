@@ -305,91 +305,6 @@
   color: #ffd6d6;
 }
 
-/* CAPTCHA Row */
-.booking-form__captcha-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-}
-
-.booking-form__captcha-media {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.booking-form__captcha-img {
-  height: 46px;
-  width: auto;
-  border-radius: 10px;
-  border: 1.5px solid #d4e2d8;
-  background: #f8fbec;
-  display: block;
-}
-
-.booking-form--green .booking-form__captcha-img {
-  border-color: rgba(182, 215, 62, 0.5);
-}
-
-.booking-form__captcha-placeholder {
-  width: 152px;
-  height: 46px;
-  border-radius: 10px;
-  border: 1.5px dashed #c8d9c4;
-  background: #f8fbec;
-  color: #526259;
-  font-family: var(--font-inter);
-  font-size: 12.5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.booking-form__captcha-refresh {
-  width: 38px;
-  height: 46px;
-  border-radius: 10px;
-  border: 1.5px solid #d4e2d8;
-  background: #f8faf8;
-  color: var(--color-secondary);
-  font-size: 18px;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.booking-form__captcha-refresh:hover:not(:disabled) {
-  background: var(--color-bg-light);
-  border-color: var(--color-main);
-  color: var(--color-main);
-}
-
-.booking-form--green .booking-form__captcha-refresh {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.26);
-  color: #ffffff;
-}
-
-.booking-form--green .booking-form__captcha-refresh:hover:not(:disabled) {
-  background: rgba(182, 215, 62, 0.24);
-  border-color: var(--color-accent);
-  color: #d8f274;
-}
-
-.booking-form__captcha-input {
-  flex: 1 1 auto;
-  min-width: 100px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-weight: 700;
-}
-
 @media (max-width: 767px) {
   .booking-form__group--half {
     grid-column: span 2;
@@ -410,29 +325,5 @@
   .booking-form__submit {
     font-size: 16px;
     min-height: 50px;
-  }
-}
-
-@media (max-width: 520px) {
-  .booking-form__captcha-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-  }
-
-  .booking-form__captcha-media {
-    justify-content: space-between;
-    width: 100%;
-  }
-
-  .booking-form__captcha-img {
-    height: 48px;
-    max-width: calc(100% - 52px);
-    object-fit: contain;
-  }
-
-  .booking-form__captcha-refresh {
-    width: 46px;
-    height: 48px;
   }
 }

@@ -4,7 +4,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { existsSync } from 'fs';
 import { geoBlockMiddleware } from './geoBlock.js';
-import { createCaptchaChallenge, verifyCaptchaChallenge } from './captcha.js';
 import { sendQuoteEmail } from './mailer.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -42,12 +41,6 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true, status: 'healthy' });
 });
 
-app.get('/api/captcha', (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  const challenge = createCaptchaChallenge();
-  res.json({ ok: true, ...challenge });
-});
-
 app.post('/api/contact', async (req, res) => {
   try {
     const ip = req.clientIp;
@@ -66,8 +59,6 @@ app.post('/api/contact', async (req, res) => {
       message = '',
       website = '', // Honeypot trap field
       formLoadedAt,
-      captchaToken = '',
-      captchaAnswer = '',
       formSource = 'Contact Form',
       pageUrl = '',
     } = req.body || {};
@@ -104,16 +95,6 @@ app.post('/api/contact', async (req, res) => {
     }
     if (!cleanMessage) {
       return res.status(400).json({ ok: false, field: 'message', error: 'Message is required.' });
-    }
-
-    // Verify server-signed SVG CAPTCHA
-    const captchaResult = verifyCaptchaChallenge(captchaToken, captchaAnswer);
-    if (!captchaResult.valid) {
-      return res.status(400).json({
-        ok: false,
-        field: 'captcha',
-        error: captchaResult.reason,
-      });
     }
 
     await sendQuoteEmail({

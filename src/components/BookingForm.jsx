@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './BookingForm.css';
 
@@ -17,37 +17,15 @@ export default function BookingForm({
     email: '',
     zip_code: '',
     message: '',
-    website: '', // Honeypot field
-    captchaAnswer: '',
+    website: '', // Hidden anti-bot honeypot field
   });
-  const [captcha, setCaptcha] = useState({ token: '', image: '', loading: true, blocked: false });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
 
-  const loadCaptcha = useCallback(async () => {
-    setCaptcha((prev) => ({ ...prev, loading: true }));
-    try {
-      const res = await fetch('/api/captcha', { cache: 'no-store' });
-      const data = await res.json();
-      if (res.status === 403 && data?.code === 'GEO_BLOCKED') {
-        setCaptcha({ token: '', image: '', loading: false, blocked: true });
-        setStatusMessage(data.error || 'Submissions from your region are restricted.');
-        return;
-      }
-      if (!res.ok || !data?.ok) {
-        throw new Error(data?.error || 'Could not load security code.');
-      }
-      setCaptcha({ token: data.token, image: data.image, loading: false, blocked: false });
-    } catch {
-      setCaptcha((prev) => ({ ...prev, loading: false }));
-    }
-  }, []);
-
   useEffect(() => {
     formLoadedAtRef.current = Date.now();
-    loadCaptcha();
-  }, [loadCaptcha]);
+  }, []);
 
   const validateField = (name, value) => {
     if (name === 'phone' && !value.trim()) {
@@ -55,9 +33,6 @@ export default function BookingForm({
     }
     if (name === 'message' && !value.trim()) {
       return 'This field is required.';
-    }
-    if (name === 'captchaAnswer' && !value.trim()) {
-      return 'Please enter the security code.';
     }
     if (name === 'email' && value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
       return 'Please enter a valid email address.';
@@ -84,13 +59,11 @@ export default function BookingForm({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (captcha.blocked) return;
 
     const nextErrors = {
       phone: validateField('phone', values.phone),
       email: validateField('email', values.email),
       message: validateField('message', values.message),
-      captchaAnswer: validateField('captchaAnswer', values.captchaAnswer),
     };
     const cleanedErrors = Object.fromEntries(
       Object.entries(nextErrors).filter(([, msg]) => Boolean(msg))
@@ -119,8 +92,6 @@ export default function BookingForm({
           message: values.message,
           website: values.website,
           formLoadedAt: formLoadedAtRef.current,
-          captchaToken: captcha.token,
-          captchaAnswer: values.captchaAnswer,
           formSource,
           pageUrl: typeof window !== 'undefined' ? window.location.href : '',
         }),
@@ -129,24 +100,13 @@ export default function BookingForm({
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok || !data?.ok) {
-        if (data?.field === 'captcha') {
-          setErrors((prev) => ({
-            ...prev,
-            captchaAnswer: data.error || 'Incorrect security code. Please try again.',
-          }));
-          setValues((prev) => ({ ...prev, captchaAnswer: '' }));
-          await loadCaptcha();
-          document.getElementById(`${uid}-captchaAnswer`)?.focus();
-        } else if (data?.field && ['phone', 'email', 'message'].includes(data.field)) {
+        if (data?.field && ['phone', 'email', 'message'].includes(data.field)) {
           setErrors((prev) => ({ ...prev, [data.field]: data.error }));
           document.getElementById(`${uid}-${data.field}`)?.focus();
         } else {
           setStatusMessage(
             data?.error || 'Your submission failed because of an error. Please call (267) 978-0263.'
           );
-          if (response.status !== 403) {
-            await loadCaptcha();
-          }
         }
         setSubmitting(false);
         return;
@@ -295,73 +255,8 @@ export default function BookingForm({
         )}
       </div>
 
-      {/* Server-Signed SVG CAPTCHA */}
-      {!captcha.blocked && (
-        <div className="booking-form__group">
-          <label htmlFor={`${uid}-captchaAnswer`} className="booking-form__label">
-            Security Code <span aria-hidden="true">*</span>
-          </label>
-          <div className="booking-form__captcha-row">
-            <div className="booking-form__captcha-media">
-              {captcha.image ? (
-                <img
-                  src={captcha.image}
-                  alt="Security verification code"
-                  className="booking-form__captcha-img"
-                  width="186"
-                  height="56"
-                />
-              ) : (
-                <div className="booking-form__captcha-placeholder">
-                  {captcha.loading ? 'Loading...' : 'Unavailable'}
-                </div>
-              )}
-              <button
-                type="button"
-                className="booking-form__captcha-refresh"
-                onClick={loadCaptcha}
-                disabled={captcha.loading}
-                aria-label="Refresh security code"
-                title="Refresh security code"
-              >
-                ↻
-              </button>
-            </div>
-
-            <input
-              id={`${uid}-captchaAnswer`}
-              name="captchaAnswer"
-              type="text"
-              className="booking-form__input booking-form__captcha-input"
-              placeholder="Enter code"
-              autoComplete="off"
-              autoCapitalize="characters"
-              autoCorrect="off"
-              spellCheck={false}
-              maxLength={8}
-              enterKeyHint="send"
-              required
-              aria-invalid={errors.captchaAnswer ? 'true' : undefined}
-              aria-describedby={errors.captchaAnswer ? `${uid}-captcha-err` : undefined}
-              value={values.captchaAnswer}
-              onChange={handleChange}
-              onBlur={handleBlur}
-            />
-          </div>
-          {errors.captchaAnswer && (
-            <span id={`${uid}-captcha-err`} className="booking-form__error" role="alert">
-              {errors.captchaAnswer}
-            </span>
-          )}
-        </div>
-      )}
-
       <div className="booking-form__submit-wrap">
-        <button
-          type="submit"
-          className="booking-form__submit"
-          disabled={submitting || captcha.blocked}
-        >
+        <button type="submit" className="booking-form__submit" disabled={submitting}>
           {submitting ? 'Sending...' : 'Get a free quote'}
         </button>
       </div>
