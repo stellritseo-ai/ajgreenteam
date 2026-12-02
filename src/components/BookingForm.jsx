@@ -2,6 +2,15 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './BookingForm.css';
 
+function extractErrorMessage(data, fallback) {
+  if (typeof data?.error === 'string' && data.error.trim()) return data.error;
+  if (typeof data?.error?.message === 'string' && data.error.message.trim()) {
+    return data.error.message;
+  }
+  if (typeof data?.message === 'string' && data.message.trim()) return data.message;
+  return fallback;
+}
+
 export default function BookingForm({
   variant = 'hero',
   labelledBy,
@@ -100,13 +109,15 @@ export default function BookingForm({
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok || !data?.ok) {
+        const errorText = extractErrorMessage(
+          data,
+          'Unable to send your message right now. Please try again or call (267) 978-0263.'
+        );
         if (data?.field && ['phone', 'email', 'message'].includes(data.field)) {
-          setErrors((prev) => ({ ...prev, [data.field]: data.error }));
+          setErrors((prev) => ({ ...prev, [data.field]: errorText }));
           document.getElementById(`${uid}-${data.field}`)?.focus();
         } else {
-          setStatusMessage(
-            data?.error || 'Your submission failed because of an error. Please call (267) 978-0263.'
-          );
+          setStatusMessage(errorText);
         }
         setSubmitting(false);
         return;

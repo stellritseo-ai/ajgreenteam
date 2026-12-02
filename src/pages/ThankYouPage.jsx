@@ -7,7 +7,7 @@ export default function ThankYouPage() {
     <main className="thankyou-page">
       <Link to="/" className="thankyou-page__logo-link" aria-label="Return to AJ Green Team Home">
         <img
-          src="/uploads/2024/11/Carpet-Clean-1.png"
+          src="/uploads/2024/11/AJ-Logo-3-1.png"
           alt="AJ Green Team"
           className="thankyou-page__logo"
         />
@@ -18,7 +18,13 @@ export default function ThankYouPage() {
       </div>
 
       <h1 className="thankyou-page__title">Thanks for your message!</h1>
-      <p className="thankyou-page__subtitle">We will get in touch with you shortly.</p>
+      <p className="thankyou-page__subtitle">
+        We received your request and will get in touch with you shortly.
+      </p>
+
+      <Link to="/" className="thankyou-page__home-btn">
+        Back to Home
+      </Link>
     </main>
   );
 }
