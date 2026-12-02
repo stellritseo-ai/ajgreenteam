@@ -1,0 +1,315 @@
+/* ==========================================================================
+   AJ Green Team — Premium Service Showcase Cards
+   ========================================================================== */
+
+.service-cta-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 440px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: left;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 18px 44px rgba(11, 23, 18, 0.14);
+  border: 1px solid rgba(11, 23, 18, 0.08);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.34s ease,
+    border-color 0.34s ease;
+}
+
+.service-cta-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(11, 23, 18, 0.22);
+  border-color: rgba(182, 215, 62, 0.55);
+}
+
+.service-cta-card--featured {
+  min-height: 350px;
+  justify-content: center;
+}
+
+/* Background Photo + Cinematic Scrim */
+.service-cta-card__bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.service-cta-card__bg {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-cta-card:hover .service-cta-card__bg {
+  transform: scale(1.07);
+}
+
+.service-cta-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 23, 18, 0.14) 0%,
+    rgba(11, 23, 18, 0.44) 44%,
+    rgba(11, 23, 18, 0.92) 100%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.service-cta-card--featured .service-cta-card__scrim {
+  background: linear-gradient(
+    98deg,
+    rgba(11, 23, 18, 0.92) 0%,
+    rgba(11, 23, 18, 0.78) 52%,
+    rgba(11, 23, 18, 0.28) 100%
+  );
+}
+
+/* Floating Category Badge */
+.service-cta-card__tag {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(11, 23, 18, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e4f79c;
+}
+
+.service-cta-card--featured .service-cta-card__tag {
+  top: 28px;
+  left: 38px;
+}
+
+/* Foreground Content */
+.service-cta-card__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 96px 28px 30px 28px;
+  color: var(--color-neutral);
+}
+
+.service-cta-card--featured .service-cta-card__content {
+  max-width: 660px;
+  padding: 76px 38px 36px 38px;
+}
+
+.service-cta-card__title {
+  margin: 0 0 12px 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.38rem, 1.75vw, 1.82rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.service-cta-card--featured .service-cta-card__title {
+  font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+}
+
+.service-cta-card__desc {
+  margin: 0 0 22px 0;
+  font-family: var(--font-inter);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.service-cta-card--featured .service-cta-card__desc {
+  font-size: 15.5px;
+  -webkit-line-clamp: unset;
+}
+
+/* Action Row */
+.service-cta-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.service-cta-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  color: #ffffff;
+  background: linear-gradient(135deg, #099600 0%, #078000 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 20px rgba(7, 128, 0, 0.36);
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.service-cta-card__btn:hover {
+  background: linear-gradient(135deg, #deeda8 0%, #b6d73e 100%);
+  border-color: #ffffff;
+  color: var(--color-secondary);
+  transform: translateY(-1px);
+}
+
+.service-cta-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: var(--font-inter);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.service-cta-card__link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.service-cta-card__arrow {
+  transition: transform 0.22s ease;
+}
+
+.service-cta-card__link:hover .service-cta-card__arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 1220px) {
+  .service-cta-card {
+    min-height: 410px;
+  }
+
+  .service-cta-card__content {
+    padding: 84px 22px 26px 22px;
+  }
+
+  .service-cta-card__actions {
+    gap: 10px;
+  }
+
+  .service-cta-card__btn {
+    padding: 0 18px;
+    font-size: 13.5px;
+  }
+
+  .service-cta-card__link {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .service-cta-card {
+    min-height: 360px;
+  }
+
+  .service-cta-card--featured {
+    min-height: 330px;
+  }
+
+  .service-cta-card--featured .service-cta-card__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 23, 18, 0.2) 0%,
+      rgba(11, 23, 18, 0.56) 44%,
+      rgba(11, 23, 18, 0.92) 100%
+    );
+  }
+
+  .service-cta-card--featured .service-cta-card__tag {
+    top: 22px;
+    left: 24px;
+  }
+
+  .service-cta-card--featured .service-cta-card__content {
+    max-width: 100%;
+    padding: 88px 26px 28px 26px;
+  }
+}
+
+@media (max-width: 767px) {
+  .service-cta-card {
+    min-height: 330px;
+    border-radius: 18px;
+  }
+
+  .service-cta-card__content {
+    padding: 78px 20px 24px 20px;
+  }
+
+  .service-cta-card--featured .service-cta-card__content {
+    padding: 78px 20px 24px 20px;
+  }
+
+  .service-cta-card__tag,
+  .service-cta-card--featured .service-cta-card__tag {
+    top: 16px;
+    left: 18px;
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+
+  .service-cta-card__title,
+  .service-cta-card--featured .service-cta-card__title {
+    font-size: clamp(1.35rem, 5.5vw, 1.65rem);
+  }
+
+  .service-cta-card__desc {
+    font-size: 14.5px;
+    margin-bottom: 18px;
+  }
+
+  .service-cta-card__actions {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .service-cta-card__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .service-cta-card__btn,
+  .service-cta-card__link {
+    width: 100%;
+    justify-content: center;
+  }
+}

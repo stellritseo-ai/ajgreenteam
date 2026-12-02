@@ -1,0 +1,51 @@
+.thankyou-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: max(48px, env(safe-area-inset-top, 0px)) 20px
+    calc(84px + env(safe-area-inset-bottom, 0px)) 20px;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.thankyou-page__logo-link {
+  display: inline-block;
+  width: 16%;
+  min-width: 150px;
+  max-width: 240px;
+}
+
+.thankyou-page__logo {
+  width: 100%;
+  height: auto;
+}
+
+.thankyou-page__icon {
+  margin-top: clamp(40px, 9vh, 100px);
+  color: #2d946a;
+}
+
+.thankyou-page__title {
+  margin: 18px 0 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 6vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-secondary);
+}
+
+.thankyou-page__subtitle {
+  margin: 15px 0 0 0;
+  font-size: clamp(1.05rem, 2.6vw, 1.625rem);
+  line-height: 1.5;
+  color: #706363;
+  max-width: 560px;
+}
+
+@media (max-width: 767px) {
+  .thankyou-page__logo-link {
+    width: 48%;
+  }
+}
