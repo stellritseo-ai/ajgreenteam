@@ -12,7 +12,7 @@ import {
 const WHY_CARPET = [
   {
     title: '10 Years of Local Expertise',
-    desc: 'We know the soils and stains common to our Missouri climate and homes.',
+    desc: 'We know the soils and stains common to our Philadelphia climate and homes.',
   },
   {
     title: 'Emergency Service 24/7',

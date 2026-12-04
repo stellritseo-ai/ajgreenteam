@@ -188,7 +188,7 @@ export default function CommercialCarpetCleaningPage() {
             <div className="ip-header-center">
               <span className="ip-eyebrow">Commercial Excellence</span>
               <h2 className="ip-heading">
-                Why Missouri Businesses{' '}
+                Why Philadelphia Businesses{' '}
                 <span className="ip-heading-accent">Choose AJ Green Team</span>
               </h2>
               <span className="ip-accent-bar" aria-hidden="true" />
